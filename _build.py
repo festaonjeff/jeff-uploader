@@ -177,14 +177,14 @@ page("Open the app — Zohobkmail", "Open Zohobkmail on your computer or downloa
 <h1>Open the app</h1>
 <p class="lead">Zohobkmail runs on your own computer. If it is installed, the button below opens it; otherwise download it first.</p>
 <p><a class="btn big" href="http://127.0.0.1:8787/tiktok">Open Zohobkmail on this computer</a></p>
-<p class="d">Not installed? Download for <a href="/support/">macOS</a> · <a href="/support/">Windows</a> (sent by e-mail while we are in limited release).</p>
+<p class="d">Not installed? Download for <a href="/support/">macOS</a> · <a href="/support/">Windows</a> (e-mail <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a> for the installer).</p>
 <h2>Sign in</h2><p>Inside the app, press <b>Connect TikTok account</b> or <b>Connect YouTube</b>. Sign-in happens on the platform's own page; Zohobkmail never sees your password.</p>
 <p class="d">By using Zohobkmail you agree to the <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
 """, "/app/")
 
 # ── 약관·개인정보 (본문 유지 · 새 틀)
-page("Privacy Policy — Zohobkmail", "How Zohobkmail handles your data.", inner("privacy-policy/index.html"), "/privacy-policy/")
-page("Terms of Service — Zohobkmail", "Terms for using Zohobkmail.", inner("terms-of-service/index.html"), "/terms-of-service/")
+page("Privacy Policy — Zohobkmail", "How Zohobkmail handles your data.", (ROOT/"_src/privacy.html").read_text(encoding="utf-8"), "/privacy-policy/")
+page("Terms of Service — Zohobkmail", "Terms for using Zohobkmail.", (ROOT/"_src/terms.html").read_text(encoding="utf-8"), "/terms-of-service/")
 
 # ── 404
 page("Page not found — Zohobkmail", "Page not found.", "<h1>Page not found</h1><p>The page you asked for does not exist. <a href='/'>Go to the home page</a>.</p>", "/404/")

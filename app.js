@@ -150,6 +150,7 @@ $('disconnect').addEventListener('click', async () => {
   catch (e) { $('accountWarn').textContent = e.message; }
 });
 for (const e of document.querySelectorAll('#workspace input:not([type=file]),#workspace select,#workspace textarea')) e.addEventListener('input', refresh);
+for (const e of document.querySelectorAll('input[name=mode]')) e.addEventListener('change', () => { if (!busy) $('status').hidden = true; });
 window.addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
 
 const q = new URLSearchParams(location.search);

@@ -1,26 +1,69 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Open the app — Zohobkmail</title><meta name="description" content="Open Zohobkmail on your computer or download it.">
+<title>Post to TikTok — Zohobkmail</title><meta name="description" content="Connect your TikTok account, choose a video and post it.">
 <link rel="canonical" href="https://zohobkmail.com/app/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#7c3aed">
-<meta property="og:site_name" content="Zohobkmail"><meta property="og:title" content="Open the app — Zohobkmail"><meta property="og:description" content="Open Zohobkmail on your computer or download it."><meta property="og:url" content="https://zohobkmail.com/app/"><meta property="og:image" content="https://zohobkmail.com/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css"></head><body>
+<meta property="og:site_name" content="Zohobkmail"><meta property="og:title" content="Post to TikTok — Zohobkmail"><meta property="og:description" content="Connect your TikTok account, choose a video and post it."><meta property="og:url" content="https://zohobkmail.com/app/"><meta property="og:image" content="https://zohobkmail.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css"></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" alt="Zohobkmail" width="36" height="36">Zohobkmail</a>
 <nav><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/docs/">Docs</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a class="btn" href="/app/">Open app</a></nav></div></header>
 <main class="wrap">
-
-<h1>Open the app</h1>
-<p class="lead">Zohobkmail runs on your own computer. If it is installed, the button below opens it; otherwise download it first.</p>
-<p><a class="btn big" href="http://127.0.0.1:8787/tiktok">Open Zohobkmail on this computer</a></p>
-<p class="d">Not installed? Download for <a href="/support/">macOS</a> · <a href="/support/">Windows</a> (e-mail <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a> for the installer).</p>
-<h2>Sign in</h2><p>Inside the app, press <b>Connect TikTok account</b> or <b>Connect YouTube</b>. Sign-in happens on the platform's own page; Zohobkmail never sees your password.</p>
-<p class="d">By using Zohobkmail you agree to the <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+<h1>Post to TikTok</h1>
+<p class="lead">Connect your TikTok account, choose a video from your device, review the settings and post it.</p>
+<p id="loading" class="d">Loading…</p>
+<section id="signin" class="panel" hidden>
+<h2>Connect your account</h2>
+<p>You sign in on TikTok's own page and choose whether to allow access. Zohobkmail never sees your password.</p>
+<p><a class="btn big" href="/api/connect">Connect TikTok account</a></p>
+<p class="warn" id="signinWarn"></p>
+<p class="d">TikTok is currently reviewing Zohobkmail. Until the review is complete, TikTok only lets approved test accounts sign in.</p>
+<p class="d">By connecting you agree to the <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</section>
+<section id="workspace" hidden>
+<div class="panel who"><img id="avatar" alt="" referrerpolicy="no-referrer"><div><b id="name"></b><br><span class="d" id="username"></span></div><span class="sp"></span><a class="btn ghost" href="/api/connect">Switch account</a><button class="btn ghost" id="disconnect" type="button">Disconnect</button></div>
+<p class="warn" id="accountWarn"></p>
+<div class="app">
+<div class="panel"><h2>Video</h2>
+<input type="file" id="file" accept="video/mp4,video/quicktime,video/webm" aria-label="Choose a video">
+<video id="preview" controls playsinline hidden></video>
+<p class="d" id="fileInfo"></p><p class="warn" id="fileWarn"></p></div>
+<div class="panel"><h2>Post settings</h2>
+<div class="seg">
+<label><input type="radio" name="mode" value="post" checked> <b>Post directly</b><small>Publish to your profile with the settings below.</small></label>
+<label><input type="radio" name="mode" value="draft"> <b>Send to drafts</b><small>Finish editing and post in the TikTok app.</small></label>
+</div>
+<div id="postSettings">
+<label class="t" for="caption">Caption</label>
+<textarea id="caption" maxlength="2200" placeholder="Write a caption, #hashtags and @mentions"></textarea>
+<div class="d"><span id="count">0</span> / 2200</div>
+<label class="t" for="privacy">Who can view this video</label>
+<select id="privacy"><option value="" selected disabled>Select an option</option></select>
+<p class="warn" id="privacyWarn"></p>
+<div class="t">Allow users to</div>
+<div class="checks"><label class="check"><input type="checkbox" id="comment"> Comment</label><label class="check"><input type="checkbox" id="duet"> Duet</label><label class="check"><input type="checkbox" id="stitch"> Stitch</label></div>
+<label class="check t"><input type="checkbox" id="disclose"> Disclose video content</label>
+<p class="d">Turn on if this video promotes goods or services in exchange for something of value.</p>
+<div class="box" id="discloseBox" hidden>
+<label class="check"><input type="checkbox" id="own"><span><b>Your brand</b><br><span class="d">You are promoting yourself or your own business.</span></span></label>
+<label class="check"><input type="checkbox" id="paid"><span><b>Branded content</b><br><span class="d">You are promoting another brand or a third party.</span></span></label>
+<p class="d" id="discloseLabel"></p><p class="warn" id="discloseWarn"></p>
+</div>
+<label class="check t"><input type="checkbox" id="aigc"> AI-generated content</label>
+<p class="d">Turn on to label this video as created with AI.</p>
+</div>
+<p class="d" id="draftNote" hidden>TikTok will send a notification to your inbox. You write the caption and choose the settings in the TikTok app.</p>
+<p class="d" id="agree"></p>
+<button class="btn wide" id="send" type="button" disabled>Post to TikTok</button>
+<div class="status" id="status" role="status" hidden><span id="statusText"></span><progress id="bar" max="1" value="0" hidden></progress></div>
+</div></div></section>
+<noscript><p>JavaScript is required to use the app.</p></noscript>
+<script src="/app.js" defer></script>
 
 </main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="brand" href="/"><img src="/icon-192.png" alt="" width="28" height="28">Zohobkmail</a><p class="d">Publish short videos to TikTok and YouTube from one place.</p></div>
+<div><a class="brand" href="/"><img src="/icon-192.png" alt="" width="28" height="28">Zohobkmail</a><p class="d">Upload and post your videos to TikTok from the web.</p></div>
 <div><b>Product</b><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/changelog/">Changelog</a></div>
 <div><b>Resources</b><a href="/docs/">Documentation</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="/about/">About</a></div>
 <div><b>Legal</b><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a></div>
-</div><p class="d">© 2026 Zohobkmail · zohobkmail.com · <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a></p></div></footer>
+</div><p class="d">© 2027 Zohobkmail · zohobkmail.com · <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a></p></div></footer>
 </body></html>

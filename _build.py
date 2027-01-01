@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).parent
 NAV = [("Features", "/features/"), ("How it works", "/how-it-works/"), ("Pricing", "/pricing/"),
        ("Docs", "/docs/"), ("FAQ", "/faq/"), ("Support", "/support/")]
 
-def page(title, desc, body, path, lang="en"):
+def page(title, desc, body, path, lang="en", head=""):
     url = "https://zohobkmail.com" + path
     nav = "".join(f'<a href="{h}">{t}</a>' for t, h in NAV)
     html = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,18 +14,18 @@ def page(title, desc, body, path, lang="en"):
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#7c3aed">
 <meta property="og:site_name" content="Zohobkmail"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://zohobkmail.com/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css"></head><body>
+<link rel="stylesheet" href="/style.css">{head}</head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" alt="Zohobkmail" width="36" height="36">Zohobkmail</a>
 <nav>{nav}<a class="btn" href="/app/">Open app</a></nav></div></header>
 <main class="wrap">
 {body}
 </main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="brand" href="/"><img src="/icon-192.png" alt="" width="28" height="28">Zohobkmail</a><p class="d">Publish short videos to TikTok and YouTube from one place.</p></div>
+<div><a class="brand" href="/"><img src="/icon-192.png" alt="" width="28" height="28">Zohobkmail</a><p class="d">Upload and post your videos to TikTok from the web.</p></div>
 <div><b>Product</b><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/changelog/">Changelog</a></div>
 <div><b>Resources</b><a href="/docs/">Documentation</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="/about/">About</a></div>
 <div><b>Legal</b><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a></div>
-</div><p class="d">© 2026 Zohobkmail · zohobkmail.com · <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a></p></div></footer>
+</div><p class="d">© 2027 Zohobkmail · zohobkmail.com · <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a></p></div></footer>
 </body></html>
 """
     out = ROOT / path.strip("/") / "index.html" if path != "/" else ROOT / "index.html"
@@ -41,146 +41,126 @@ def inner(old):
             t = t[:t.index(cut)]
     return t
 
-# ── 홈
-page("Zohobkmail — Publish short videos to TikTok and YouTube", "Zohobkmail is a video publishing tool for short-form creators: connect your accounts, pick a finished video, write the caption, choose privacy settings, and publish or schedule it from one place.", """
+# ── 홈  ★사이트 글은 웹 앱(zohobkmail-app)이 실제로 하는 것만 적는다(2027-01-01)
+page("Zohobkmail — Post videos to TikTok from the web", "Zohobkmail is a web app for creators: connect your TikTok account, choose a video from your device, write the caption, choose who can see it, and post.", """
 <section class="hero"><div>
-<h1>One place to publish your short videos.</h1>
-<p class="lead">Connect TikTok and YouTube with their official sign-in, pick a finished video, write the caption, set who can see it, and publish — or schedule it for later. Nothing to learn, nothing to re-upload twice.</p>
+<h1>Post your videos to TikTok from the web.</h1>
+<p class="lead">Connect your TikTok account, choose a finished video from your device, write the caption, decide who can see it, and post. No file transfers to your phone.</p>
 <p><a class="btn big" href="/app/">Open the app</a> <a class="btn ghost big" href="/how-it-works/">See how it works</a></p>
-<p class="d">Works with TikTok Content Posting API (Direct Post) and YouTube Data API. Your tokens stay on your own computer.</p>
+<p class="d">Runs in your browser. Uses TikTok Login Kit and the TikTok Content Posting API.</p>
 </div><div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div>
-<div class="row"><span class="chip ok">TikTok · @yourname</span><span class="chip ok">YouTube · Your channel</span></div>
-<div class="row"><div class="thumb"></div><div><b>1025_1559.mp4</b><br><span class="d">0:58 · 1080×1920 · 233 MB</span></div></div>
-<div class="row"><label>Caption</label><div class="field">When the rain finally stopped… #shorts #story</div></div>
-<div class="row"><label>Who can view</label><div class="field">Only me ▾</div><label>Comments</label><div class="field">On</div></div>
-<div class="row"><span class="btn">Publish now</span><span class="btn ghost">Schedule</span></div>
+<div class="row"><span class="chip ok">TikTok · @yourname</span></div>
+<div class="row"><div class="thumb"></div><div><b>my-video.mp4</b><br><span class="d">0:58 · 1080×1920</span></div></div>
+<div class="row"><label>Caption</label><div class="field">When the rain finally stopped… #story</div></div>
+<div class="row"><label>Who can view</label><div class="field">Only me ▾</div></div>
+<div class="row"><span class="btn">Post to TikTok</span></div>
 </div></div></section>
 
 <section class="grid3">
-<div><h3>Official sign-in only</h3><p>You authorize Zohobkmail through TikTok Login Kit and Google sign-in. We never ask for your password and you can revoke access any time.</p></div>
-<div><h3>Direct Post, your rules</h3><p>Choose the privacy level, allow or block comments, duet and stitch, and mark branded content — exactly the options TikTok offers in the app.</p></div>
-<div><h3>Schedule a queue</h3><p>Set a time and let the app post for you. Posts go out in order and you see the status of each one on the dashboard.</p></div>
-<div><h3>Same video, both platforms</h3><p>Publish one finished file to TikTok and YouTube Shorts with separate captions and privacy settings for each.</p></div>
-<div><h3>Local-first privacy</h3><p>Tokens, captions and files are kept on your computer. Zohobkmail has no cloud account and does not store your media.</p></div>
-<div><h3>Clear status, no surprises</h3><p>Every post shows its publishing state and a link to the post in TikTok Studio or YouTube Studio once it is live.</p></div>
+<div><h3>Official sign-in</h3><p>You sign in on TikTok's own page. We never see your password, and you can disconnect at any time.</p></div>
+<div><h3>Post directly</h3><p>Set the caption, audience, comments, duet and stitch, and publish straight to your profile.</p></div>
+<div><h3>Or send to drafts</h3><p>Send the video to your TikTok inbox and finish editing it in the TikTok app.</p></div>
+<div><h3>Clear disclosure</h3><p>Label promotional, branded and AI-generated videos before you post.</p></div>
+<div><h3>No media storage</h3><p>Your video passes through to TikTok. We do not keep a copy of it.</p></div>
+<div><h3>Live status</h3><p>See the upload progress and whether TikTok accepted the video. If it fails, you see the reason.</p></div>
 </section>
 
-<section class="steps"><h2>How it works</h2><ol>
-<li><b>Connect.</b> Sign in to TikTok with Login Kit and authorize Zohobkmail. The app receives only the permissions needed to publish and read status.</li>
-<li><b>Prepare.</b> Pick a finished video, write a caption and hashtags, and choose privacy level and interaction settings.</li>
-<li><b>Publish.</b> Zohobkmail posts it to your TikTok profile through the Content Posting API — now or at the scheduled time — and shows the result.</li>
-</ol><p><a href="/docs/">Read the documentation →</a></p></section>
-
-<section class="cta"><h2>Ready to publish?</h2><p>Zohobkmail is free for personal use. <a href="/pricing/">See plans</a> or <a href="/app/">open the app</a>.</p></section>
+<section class="cta"><h2>Ready to post?</h2><p>Zohobkmail is free. <a href="/app/">Open the app</a>.</p></section>
 """, "/")
 
 # ── 기능
-page("Features — Zohobkmail", "What Zohobkmail does: official sign-in, TikTok Direct Post with privacy and interaction settings, scheduling, YouTube Shorts, local-first storage.", """
-<h1>Features</h1><p class="lead">Everything you need to get a finished short video from your computer onto your channels, and nothing you don't.</p>
-<h2>Accounts</h2><ul>
-<li><b>TikTok Login Kit</b> — connect your TikTok account with the official sign-in. Scopes requested: <code>user.info.basic</code> (show which account is connected) and <code>video.publish</code> (post videos). You can disconnect from the app or from TikTok → Settings → Security → Manage app permissions.</li>
-<li><b>YouTube</b> — connect a channel with Google sign-in to publish Shorts and regular videos.</li>
-<li>Connect several accounts and pick the destination per post.</li></ul>
-<h2>Publishing to TikTok (Content Posting API · Direct Post)</h2><ul>
-<li>Caption with hashtags and mentions (up to the TikTok limit shown live).</li>
-<li><b>Who can view this video</b>: the exact privacy levels your account allows (Public, Friends, Only me…), fetched from TikTok each time.</li>
-<li><b>Interactions</b>: allow comments, duet and stitch — each on or off.</li>
-<li><b>Content disclosure</b>: mark Your brand / Branded content when the post is promotional, as required by TikTok.</li>
-<li>Publishing status is polled and shown until TikTok reports the post as live, with a link to open it.</li></ul>
-<h2>Scheduling</h2><ul><li>Pick a date and time; the app posts automatically.</li><li>Queue view with upcoming, posted and failed items; failed posts explain why.</li></ul>
-<h2>Privacy by design</h2><ul><li>Runs on your own computer. Access tokens, captions and video files never leave it except to the platform you publish to.</li><li>No analytics, no advertising SDKs, no third-party sharing. See the <a href="/privacy-policy/">Privacy Policy</a>.</li></ul>
-<h2>Requirements</h2><ul><li>macOS 13+ or Windows 10+, a modern browser, and a TikTok or YouTube account you own.</li><li>Videos: MP4 (H.264/AAC), vertical 9:16 recommended, up to the size and length limits of each platform.</li></ul>
+page("Features — Zohobkmail", "What Zohobkmail does: TikTok sign-in, direct posting, drafts, audience and interaction settings, content disclosure and live status.", """
+<h1>Features</h1><p class="lead">Everything you need to get a finished video from your device onto TikTok.</p>
+<h2>TikTok account</h2><ul>
+<li>Connect with TikTok's official sign-in. The app shows the name and picture of the connected account.</li>
+<li>Switch accounts or disconnect at any time. Disconnecting revokes the access we were given.</li></ul>
+<h2>Post directly</h2><ul>
+<li>Caption with hashtags and mentions, up to 2,200 characters.</li>
+<li><b>Who can view this video</b>: the options TikTok allows for your account. Nothing is selected for you.</li>
+<li><b>Comment, Duet, Stitch</b>: each one is off until you turn it on.</li>
+<li><b>Content disclosure</b>: Your brand, Branded content, and AI-generated content.</li></ul>
+<h2>Send to drafts</h2><ul><li>Send the video to your TikTok inbox, then edit and post it in the TikTok app.</li></ul>
+<h2>Status</h2><ul><li>Upload progress and TikTok's processing result, with the reason if a post fails.</li></ul>
+<h2>Requirements</h2><ul><li>A current version of Chrome, Edge, Safari or Firefox, and a TikTok account.</li><li>MP4, MOV or WebM video, up to 4 GB. The maximum length is set by TikTok for each account.</li></ul>
 """, "/features/")
 
 # ── 사용법
-page("How it works — Zohobkmail", "Step-by-step: connect your TikTok account, prepare a post, publish or schedule, and check status.", """
+page("How it works — Zohobkmail", "Step by step: connect your TikTok account, choose a video, review the settings and post.", """
 <h1>How it works</h1>
-<h2>1. Connect your account</h2><p>Open the app and press <b>Connect TikTok account</b>. TikTok shows its own authorization screen listing the permissions Zohobkmail asks for. After you approve, you return to the app and see your username and avatar.</p>
-<h2>2. Prepare the post</h2><p>Choose a finished video file. Write the caption, then choose <b>Who can view this video</b>, whether to allow <b>comments, duet and stitch</b>, and whether to disclose <b>branded content</b>. The app shows the limits of your account (video length, privacy options) before you post.</p>
-<h2>3. Publish or schedule</h2><p>Press <b>Publish now</b>, or set a time and press <b>Schedule</b>. The video is uploaded to TikTok through the Content Posting API and the app shows the publishing status until it is live.</p>
-<h2>4. Check status</h2><p>The dashboard lists every post with its state (queued, uploading, processing, posted, failed) and a link to the post. Failed posts show TikTok's reason so you can fix and retry.</p>
-<h2>Disconnecting</h2><p>Press <b>Disconnect</b> in the app to remove the token from your computer, or revoke Zohobkmail from TikTok → Settings and privacy → Security → Manage app permissions.</p>
+<h2>1. Connect your account</h2><p>Open the app and press <b>Connect TikTok account</b>. TikTok shows its own page listing the permissions Zohobkmail asks for. After you approve, you return to the app and see your name and picture.</p>
+<h2>2. Choose a video</h2><p>Pick a video from your device and check the preview. The app tells you if it is longer than your account allows.</p>
+<h2>3. Choose how to send it</h2><p><b>Post directly</b>: write the caption, choose who can view the video, decide on comments, duet and stitch, and disclose promotional or AI-generated content.</p><p><b>Send to drafts</b>: the video goes to your TikTok inbox and you finish it in the TikTok app.</p>
+<h2>4. Post</h2><p>Nothing is sent until you press the button. The app then shows the upload progress and TikTok's result.</p>
+<h2>Disconnecting</h2><p>Press <b>Disconnect</b> in the app, or remove Zohobkmail in TikTok under Settings and privacy → Security → Manage app permissions.</p>
 <p><a class="btn" href="/app/">Open the app</a></p>
 """, "/how-it-works/")
 
 # ── 요금
-page("Pricing — Zohobkmail", "Zohobkmail plans: Free for personal use, Creator and Studio for teams.", """
-<h1>Pricing</h1><p class="lead">Simple plans. No per-post fees.</p>
-<section class="plans">
-<div><h3>Free</h3><p class="price">$0</p><ul><li>1 TikTok account · 1 YouTube channel</li><li>Publish now</li><li>Up to 10 scheduled posts</li><li>Community support</li></ul><a class="btn" href="/app/">Get started</a></div>
-<div class="hi"><h3>Creator</h3><p class="price">$9<span>/month</span></p><ul><li>Up to 3 accounts per platform</li><li>Unlimited scheduling</li><li>Post history export (CSV)</li><li>E-mail support</li></ul><a class="btn" href="/support/">Contact us</a></div>
-<div><h3>Studio</h3><p class="price">$29<span>/month</span></p><ul><li>Up to 10 accounts per platform</li><li>Team seats</li><li>Priority support</li></ul><a class="btn" href="/support/">Contact us</a></div>
-</section>
-<p class="d">Prices in USD. Paid plans are billed monthly and can be cancelled any time. Platform limits (daily posts, video length) always apply.</p>
+page("Pricing — Zohobkmail", "Zohobkmail is free to use.", """
+<h1>Pricing</h1><p class="lead">Zohobkmail is free.</p>
+<section class="plans"><div class="hi"><h3>Free</h3><p class="price">$0</p><ul><li>Post directly to TikTok</li><li>Send videos to TikTok drafts</li><li>All audience and disclosure settings</li></ul><a class="btn" href="/app/">Open the app</a></div></section>
+<p class="d">There are no paid plans. TikTok's own limits on daily posts and video length apply.</p>
 """, "/pricing/")
 
 # ── 문서
-page("Documentation — Zohobkmail", "Zohobkmail documentation: connecting TikTok, posting options, scheduling, troubleshooting and data handling.", """
+page("Documentation — Zohobkmail", "Permissions, posting options, video requirements, errors and data handling.", """
 <h1>Documentation</h1>
-<h2>Connecting TikTok</h2><p>Zohobkmail uses <b>TikTok Login Kit</b>. Press <i>Connect TikTok account</i>; TikTok opens its authorization page and shows the requested permissions:</p>
-<table><tr><th>Scope</th><th>Why</th></tr><tr><td><code>user.info.basic</code></td><td>Show the connected account's name and avatar in the app.</td></tr><tr><td><code>video.publish</code></td><td>Post the video you chose to your profile (Direct Post).</td></tr></table>
-<p>After approval TikTok redirects to <code>https://zohobkmail.com/callback/</code>, which hands the authorization code back to the app running on your computer. The code is exchanged for a token locally; nothing is stored on this website.</p>
+<h2>Permissions</h2><p>When you connect, TikTok asks you to approve these permissions:</p>
+<table><tr><th>Permission</th><th>What the app does with it</th></tr>
+<tr><td><code>user.info.basic</code></td><td>Shows the name and picture of the connected account.</td></tr>
+<tr><td><code>video.publish</code></td><td>Posts the video you chose to your profile (<b>Post directly</b>).</td></tr>
+<tr><td><code>video.upload</code></td><td>Sends the video you chose to your TikTok inbox as a draft (<b>Send to drafts</b>).</td></tr></table>
 <h2>Posting options</h2><table>
 <tr><th>Option</th><th>Values</th></tr>
-<tr><td>Caption</td><td>Text, #hashtags, @mentions · TikTok length limit shown live</td></tr>
-<tr><td>Who can view</td><td>Privacy levels allowed for your account (queried from TikTok)</td></tr>
-<tr><td>Comments / Duet / Stitch</td><td>On or off, each</td></tr>
-<tr><td>Content disclosure</td><td>Off · Your brand · Branded content</td></tr>
-<tr><td>Schedule</td><td>Now, or a date and time</td></tr></table>
-<h2>Video requirements</h2><ul><li>MP4 (H.264 video, AAC audio) · vertical 9:16 recommended.</li><li>Length and file size follow the limits TikTok reports for your account (the app checks before posting).</li></ul>
-<h2>Status and errors</h2><p>Posts move through <i>queued → uploading → processing → posted</i>. If TikTok rejects a post, the reason is shown next to it (for example an unsupported privacy level or a video that is too long). Fix the post and retry; nothing is published twice.</p>
-<h2>Disconnecting and data</h2><ul><li>Disconnect in the app deletes the token from your computer.</li><li>Revoke from TikTok: Settings and privacy → Security → Manage app permissions → Zohobkmail.</li><li>What we store and for how long: see the <a href="/privacy-policy/">Privacy Policy</a>.</li></ul>
+<tr><td>Caption</td><td>Text, #hashtags and @mentions, up to 2,200 characters</td></tr>
+<tr><td>Who can view</td><td>The options TikTok allows for your account</td></tr>
+<tr><td>Comment / Duet / Stitch</td><td>On or off. An option turned off in your TikTok settings is unavailable here.</td></tr>
+<tr><td>Content disclosure</td><td>Off, Your brand, Branded content, or both. Branded content cannot be posted as "Only me".</td></tr>
+<tr><td>AI-generated content</td><td>On or off</td></tr></table>
+<h2>Video requirements</h2><ul><li>MP4, MOV or WebM, up to 4 GB.</li><li>The maximum length depends on your TikTok account. The app checks it before posting.</li></ul>
+<h2>Errors</h2><p>If TikTok does not accept a post, the app shows the reason, such as a daily posting limit or an unsupported video format. Keep the page open until the upload reaches 100%.</p>
+<h2>Disconnecting and data</h2><ul><li>Disconnect in the app removes the sign-in from your browser and revokes it at TikTok.</li><li>What we process and for how long: see the <a href="/privacy-policy/">Privacy Policy</a>.</li></ul>
 """, "/docs/")
 
 # ── FAQ
 page("FAQ — Zohobkmail", "Frequently asked questions about Zohobkmail.", """
 <h1>Frequently asked questions</h1>
-<details open><summary>Is Zohobkmail an official TikTok or YouTube product?</summary><p>No. Zohobkmail is an independent tool that uses the official TikTok Content Posting API and YouTube Data API. TikTok and YouTube are trademarks of their owners.</p></details>
-<details><summary>Do you need my TikTok password?</summary><p>No. You sign in on TikTok's own page (Login Kit). Zohobkmail only receives a token you can revoke at any time.</p></details>
-<details><summary>Where are my videos and tokens stored?</summary><p>On your computer. The app runs locally and sends the video only to the platform you publish to. This website stores nothing.</p></details>
-<details><summary>Can I choose who sees the video?</summary><p>Yes. The app shows the privacy levels your TikTok account allows and you pick one for each post. You also control comments, duet and stitch.</p></details>
-<details><summary>Can I schedule posts?</summary><p>Yes. Set a date and time; the app posts automatically and shows the result.</p></details>
-<details><summary>Why did my post fail?</summary><p>The app shows TikTok's reason next to the post — usually video length, size, or a privacy level not available to the account. Fix it and retry.</p></details>
-<details><summary>How do I disconnect?</summary><p>Press Disconnect in the app, or revoke Zohobkmail under TikTok → Settings and privacy → Security → Manage app permissions.</p></details>
-<details><summary>How do I contact you?</summary><p>E-mail <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a> or use the <a href="/support/">support page</a>.</p></details>
+<details open><summary>Is Zohobkmail an official TikTok product?</summary><p>No. It is an independent app that uses TikTok's official Login Kit and Content Posting API.</p></details>
+<details><summary>Do you need my TikTok password?</summary><p>No. You sign in on TikTok's own page. Zohobkmail receives a token that you can revoke at any time.</p></details>
+<details><summary>Where are my videos and tokens stored?</summary><p>Your video passes through our server to TikTok and is not saved. Your sign-in token is encrypted and kept in a cookie in your own browser.</p></details>
+<details><summary>Can I choose who sees the video?</summary><p>Yes. You choose from the options TikTok allows for your account every time you post.</p></details>
+<details><summary>Can I edit the video in TikTok before it goes live?</summary><p>Yes. Choose <b>Send to drafts</b>, then finish it in the TikTok app.</p></details>
+<details><summary>Why did my post fail?</summary><p>The app shows TikTok's reason. The most common ones are video length, file format and daily posting limits.</p></details>
+<details><summary>How do I contact you?</summary><p>E-mail <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a>.</p></details>
 """, "/faq/")
 
 # ── 지원
-page("Support — Zohobkmail", "Get help with Zohobkmail: e-mail support, response times and what to include.", """
+page("Support — Zohobkmail", "Get help with Zohobkmail by e-mail.", """
 <h1>Support</h1>
-<p class="lead">We answer e-mail within two business days.</p>
+<p class="lead">Questions or problems? Send us an e-mail.</p>
 <p><a class="btn big" href="mailto:contact@zohobkmail.com?subject=Zohobkmail%20support">contact@zohobkmail.com</a></p>
-<h2>What to include</h2><ul><li>Your operating system and app version (shown at the bottom of the app).</li><li>The platform (TikTok / YouTube) and what you tried to do.</li><li>The error text shown next to the post, if any.</li></ul>
-<h2>Account and data requests</h2><p>To disconnect, use the app or revoke access on the platform. To ask what data we hold or to request deletion, e-mail us from the address associated with your account. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
-<h2>Status</h2><p>All systems operational. Publishing depends on TikTok and YouTube availability; platform incidents are shown inside the app.</p>
+<h2>What to include</h2><ul><li>Your browser and operating system.</li><li>What you tried to do and when.</li><li>The message shown in the app, if any.</li></ul>
+<h2>Account and data requests</h2><p>To disconnect, use the app or remove Zohobkmail in TikTok's settings. For questions about your data, e-mail us. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
 """, "/support/")
 
 # ── 소개
 page("About — Zohobkmail", "About Zohobkmail and how to reach us.", """
 <h1>About Zohobkmail</h1>
-<p class="lead">Zohobkmail is a small publishing tool built for creators who finish videos on a computer and want to post them to TikTok and YouTube without juggling phones, transfers and re-typed captions.</p>
-<p>It started as an internal tool for a short-form studio publishing several videos a day across channels, and is now offered to other creators. The product uses only official platform APIs and follows each platform's developer terms.</p>
-<h2>Principles</h2><ul><li><b>Official sign-in only</b> — never passwords.</li><li><b>Local first</b> — your tokens and files stay on your computer.</li><li><b>Your rules</b> — privacy level, comments, duet, stitch and disclosure are always your choice, per post.</li></ul>
-<h2>Contact</h2><p>Zohobkmail · <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a> · <a href="https://zohobkmail.com">zohobkmail.com</a></p>
+<p class="lead">Zohobkmail is a small web app for creators who finish videos on a computer and want to post them to TikTok without moving files to a phone.</p>
+<p>It began as an internal tool for a short-form video studio in Korea and is now a web app.</p>
+<h2>Principles</h2><ul><li><b>Official sign-in only.</b> We never ask for passwords.</li><li><b>You decide.</b> Nothing is posted until you review it and press the button.</li><li><b>No media storage.</b> We do not keep your videos.</li></ul>
+<h2>Contact</h2><p><a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a></p>
 """, "/about/")
 
 # ── 변경 기록
 page("Changelog — Zohobkmail", "Release notes for Zohobkmail.", """
 <h1>Changelog</h1>
-<h2>1.2 — November 2026</h2><ul><li>New app icon and website.</li><li>Documentation, FAQ and support pages.</li><li>Post status now links to the live post in TikTok Studio / YouTube Studio.</li></ul>
-<h2>1.1 — October 2026</h2><ul><li>TikTok Content Posting API (Direct Post): privacy level, comments, duet, stitch and content disclosure per post.</li><li>Scheduling queue with retry.</li></ul>
-<h2>1.0 — September 2026</h2><ul><li>First release: YouTube publishing and scheduling, TikTok Login Kit connection.</li></ul>
+<h2>January 2027</h2><ul><li>Zohobkmail now runs in the browser at zohobkmail.com/app.</li><li>Added Send to drafts and the AI-generated content label.</li></ul>
+<h2>October 2026</h2><ul><li>First version, as a desktop tool: TikTok sign-in and direct posting.</li></ul>
 """, "/changelog/")
 
-# ── 앱 들어가기(로그인 페이지 — 약관·개인정보 링크가 보여야 한다)
-page("Open the app — Zohobkmail", "Open Zohobkmail on your computer or download it.", """
-<h1>Open the app</h1>
-<p class="lead">Zohobkmail runs on your own computer. If it is installed, the button below opens it; otherwise download it first.</p>
-<p><a class="btn big" href="http://127.0.0.1:8787/tiktok">Open Zohobkmail on this computer</a></p>
-<p class="d">Not installed? Download for <a href="/support/">macOS</a> · <a href="/support/">Windows</a> (e-mail <a href="mailto:contact@zohobkmail.com">contact@zohobkmail.com</a> for the installer).</p>
-<h2>Sign in</h2><p>Inside the app, press <b>Connect TikTok account</b> or <b>Connect YouTube</b>. Sign-in happens on the platform's own page; Zohobkmail never sees your password.</p>
-<p class="d">By using Zohobkmail you agree to the <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
-""", "/app/")
+# ── 앱(서버는 ~/Documents/zohobkmail-app 의 Cloudflare Worker)
+page("Post to TikTok — Zohobkmail", "Connect your TikTok account, choose a video and post it.", (ROOT/"_src/app.html").read_text(encoding="utf-8"), "/app/", head='<link rel="stylesheet" href="/app.css">')
 
 # ── 약관·개인정보 (본문 유지 · 새 틀)
 page("Privacy Policy — Zohobkmail", "How Zohobkmail handles your data.", (ROOT/"_src/privacy.html").read_text(encoding="utf-8"), "/privacy-policy/")

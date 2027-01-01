@@ -1,0 +1,50 @@
+<h1>Post to TikTok</h1>
+<p class="lead">Connect your TikTok account, choose a video from your device, review the settings and post it.</p>
+<p id="loading" class="d">Loading…</p>
+<section id="signin" class="panel" hidden>
+<h2>Connect your account</h2>
+<p>You sign in on TikTok's own page and choose whether to allow access. Zohobkmail never sees your password.</p>
+<p><a class="btn big" href="/api/connect">Connect TikTok account</a></p>
+<p class="warn" id="signinWarn"></p>
+<p class="d">TikTok is currently reviewing Zohobkmail. Until the review is complete, TikTok only lets approved test accounts sign in.</p>
+<p class="d">By connecting you agree to the <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</section>
+<section id="workspace" hidden>
+<div class="panel who"><img id="avatar" alt="" referrerpolicy="no-referrer"><div><b id="name"></b><br><span class="d" id="username"></span></div><span class="sp"></span><a class="btn ghost" href="/api/connect">Switch account</a><button class="btn ghost" id="disconnect" type="button">Disconnect</button></div>
+<p class="warn" id="accountWarn"></p>
+<div class="app">
+<div class="panel"><h2>Video</h2>
+<input type="file" id="file" accept="video/mp4,video/quicktime,video/webm" aria-label="Choose a video">
+<video id="preview" controls playsinline hidden></video>
+<p class="d" id="fileInfo"></p><p class="warn" id="fileWarn"></p></div>
+<div class="panel"><h2>Post settings</h2>
+<div class="seg">
+<label><input type="radio" name="mode" value="post" checked> <b>Post directly</b><small>Publish to your profile with the settings below.</small></label>
+<label><input type="radio" name="mode" value="draft"> <b>Send to drafts</b><small>Finish editing and post in the TikTok app.</small></label>
+</div>
+<div id="postSettings">
+<label class="t" for="caption">Caption</label>
+<textarea id="caption" maxlength="2200" placeholder="Write a caption, #hashtags and @mentions"></textarea>
+<div class="d"><span id="count">0</span> / 2200</div>
+<label class="t" for="privacy">Who can view this video</label>
+<select id="privacy"><option value="" selected disabled>Select an option</option></select>
+<p class="warn" id="privacyWarn"></p>
+<div class="t">Allow users to</div>
+<div class="checks"><label class="check"><input type="checkbox" id="comment"> Comment</label><label class="check"><input type="checkbox" id="duet"> Duet</label><label class="check"><input type="checkbox" id="stitch"> Stitch</label></div>
+<label class="check t"><input type="checkbox" id="disclose"> Disclose video content</label>
+<p class="d">Turn on if this video promotes goods or services in exchange for something of value.</p>
+<div class="box" id="discloseBox" hidden>
+<label class="check"><input type="checkbox" id="own"><span><b>Your brand</b><br><span class="d">You are promoting yourself or your own business.</span></span></label>
+<label class="check"><input type="checkbox" id="paid"><span><b>Branded content</b><br><span class="d">You are promoting another brand or a third party.</span></span></label>
+<p class="d" id="discloseLabel"></p><p class="warn" id="discloseWarn"></p>
+</div>
+<label class="check t"><input type="checkbox" id="aigc"> AI-generated content</label>
+<p class="d">Turn on to label this video as created with AI.</p>
+</div>
+<p class="d" id="draftNote" hidden>TikTok will send a notification to your inbox. You write the caption and choose the settings in the TikTok app.</p>
+<p class="d" id="agree"></p>
+<button class="btn wide" id="send" type="button" disabled>Post to TikTok</button>
+<div class="status" id="status" role="status" hidden><span id="statusText"></span><progress id="bar" max="1" value="0" hidden></progress></div>
+</div></div></section>
+<noscript><p>JavaScript is required to use the app.</p></noscript>
+<script src="/app.js" defer></script>
